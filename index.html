@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradeFlow OS — Autonomous Field Dispatch &amp; Client Portal | Shipcraft</title>
+  <meta name="description" content="Interactive R&D Product Showcase by Shipcraft: Live GPS route dispatch, Gantt fleet scheduling, mobile zero-login customer tracker, quote margin builder, and automated SMS intake." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Top Shipcraft Concept Bar -->
+  <div class="concept-bar">
+    <div class="concept-inner">
+      <div class="concept-left">
+        <span class="concept-pill">SHIPCRAFT R&amp;D SHOWCASE</span>
+        <span class="concept-text">Interactive Full-Stack Blueprint — <strong>Next.js · TypeScript · Postgres · Stripe · Twilio</strong></span>
+      </div>
+      <div class="concept-right">
+        <button id="resetDemoBtn" class="ghost-chip" type="button" title="Restore default demo state">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset Demo
+        </button>
+        <a href="../capabilities.html" class="ghost-chip">Architecture Deck</a>
+        <a href="../index.html#contact" class="cta-chip">Build This For My Business →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Left Command Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">TradeFlow <span class="brand-os">OS</span></div>
+          <div class="brand-org">Apex Mechanical &amp; Field</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Workspace Navigation">
+        <div class="nav-section-label">OPERATIONS</div>
+        <button class="nav-item active" data-tab="command">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Command Center</span>
+          <span class="nav-badge" id="navActiveCount">4</span>
+        </button>
+        <button class="nav-item" data-tab="fleet">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Schedule &amp; Routes</span>
+        </button>
+        <button class="nav-item" data-tab="portal">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Client Live Portal</span>
+          <span class="nav-dot"></span>
+        </button>
+
+        <div class="nav-section-label">REVENUE &amp; AI</div>
+        <button class="nav-item" data-tab="quotes">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Quotes &amp; Margins</span>
+        </button>
+        <button class="nav-item" data-tab="intake">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>AI Intake &amp; SMS</span>
+          <span class="nav-pill-new">LIVE</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ops-health-card">
+          <div class="ops-health-head">
+            <span class="pulse-dot"></span>
+            <span>GPS &amp; Stripe Sync</span>
+          </div>
+          <div class="ops-health-meta">4 trucks online · 99.98% uptime</div>
+        </div>
+        <div class="shipcraft-credit">
+          Engineered by <a href="../index.html"><strong>Shipcraft</strong></a><br />
+          <span>Week-1 Prototype → Full Launch</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace-main">
+      <!-- Top Command Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">☰</button>
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="globalSearch" placeholder="Search jobs, customers, addresses, or techs..." />
+            <kbd>⌘K</kbd>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="live-clock" id="liveClock">MON · 09:42 AM</div>
+          <button class="btn btn-secondary" id="quickIntakeBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            AI Job Intake
+          </button>
+          <button class="btn btn-primary" id="newJobBtn" type="button">+ Dispatch Job</button>
+        </div>
+      </header>
+
+      <!-- TAB 1: COMMAND CENTER -->
+      <section class="tab-view active" id="tab-command">
+        <div class="page-head">
+          <div>
+            <h1>Live Dispatch Command</h1>
+            <p class="page-sub">Real-time field telemetry, route tracking, and instant customer settlement.</p>
+          </div>
+          <div class="filter-bar" id="statusFilters">
+            <button class="filter-pill active" data-filter="all">All Jobs</button>
+            <button class="filter-pill" data-filter="quoted">Quoted</button>
+            <button class="filter-pill" data-filter="en_route">En Route</button>
+            <button class="filter-pill" data-filter="in_progress">In Progress</button>
+            <button class="filter-pill" data-filter="completed">Completed</button>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <!-- Command Split: Live Map + Dispatch Queue -->
+        <div class="command-grid">
+          <!-- Interactive Live GPS Map Panel -->
+          <div class="card map-card">
+            <div class="card-head">
+              <div>
+                <h3>Live Metro GPS Radar</h3>
+                <span class="muted-xs">Click any vehicle pin or job to inspect telemetry &amp; route</span>
+              </div>
+              <span class="status-live"><span class="pulse-dot"></span> Telemetry Active</span>
+            </div>
+            <div class="radar-map" id="radarMap">
+              <!-- Dynamic SVG Map rendered by app.js -->
+            </div>
+            <div class="map-legend" id="mapTechStrip"></div>
+          </div>
+
+          <!-- Active Queue Panel -->
+          <div class="card queue-card">
+            <div class="card-head">
+              <div>
+                <h3>Dispatch Queue</h3>
+                <span class="muted-xs">Click a job to open inspector · Advance stage in 1 click</span>
+              </div>
+            </div>
+            <div class="job-list" id="jobList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SCHEDULE & ROUTES -->
+      <section class="tab-view" id="tab-fleet">
+        <div class="page-head">
+          <div>
+            <h1>Fleet Schedule &amp; Route Optimizer</h1>
+            <p class="page-sub">Visual daily capacity across field crews with 1-click AI route balancing.</p>
+          </div>
+          <button class="btn btn-primary" id="optimizeRoutesBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Auto-Optimize Routes
+          </button>
+        </div>
+
+        <div class="optimizer-banner" id="optimizerBanner">
+          <div>
+            <strong>Route Efficiency Score: <span id="efficiencyScore">84%</span></strong>
+            <span class="muted-xs" id="efficiencySub">2 overlapping travel windows detected in Northside &amp; Midtown</span>
+          </div>
+          <div class="optimizer-metrics">
+            <div class="opt-stat"><span>Est. Drive Time</span><strong id="driveTimeVal">2h 18m</strong></div>
+            <div class="opt-stat"><span>Daily Capacity</span><strong id="capacityVal">$5,165</strong></div>
+          </div>
+        </div>
+
+        <div class="card gantt-card">
+          <div class="gantt-inner">
+            <div class="gantt-timeline-head">
+              <div class="gantt-tech-col">Technician</div>
+              <div class="gantt-hours">
+                <span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span><span>18:00</span>
+              </div>
+            </div>
+            <div class="gantt-rows" id="ganttRows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CLIENT LIVE PORTAL -->
+      <section class="tab-view" id="tab-portal">
+        <div class="page-head">
+          <div>
+            <h1>Zero-Login Customer Live Portal</h1>
+            <p class="page-sub">What your customer receives via SMS—live GPS ETA, technician ID, 2-tap quote approval &amp; Stripe pay.</p>
+          </div>
+          <div class="portal-selector">
+            <label for="customerJobSelect">Preview Job:</label>
+            <select id="customerJobSelect"></select>
+          </div>
+        </div>
+
+        <div class="portal-showcase">
+          <!-- Phone Frame -->
+          <div class="phone-mockup">
+            <div class="phone-notch"></div>
+            <div class="phone-screen" id="phonePortalScreen">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- Portal Value Breakdown & Sync Controls -->
+          <div class="portal-details">
+            <div class="card">
+              <h3>Why Homeowners &amp; Facility Managers Love This</h3>
+              <p class="muted-sm">No app downloads, no forgotten passwords. One encrypted magic link handles arrival tracking, scope transparency, digital sign-off, and instant payment.</p>
+              <div class="feature-checklist">
+                <div class="fc-item">
+                  <span class="fc-icon">01</span>
+                  <div>
+                    <strong>Uber-Style Arrival Tracking</strong>
+                    <p>Live distance &amp; technician badge eliminate "where is my tech?" support calls by 78%.</p>
+                  </div>
+                </div>
+                <div class="fc-item">
+                  <span class="fc-icon">02</span>
+                  <div>
+                    <strong>2-Tap Quote &amp; Digital Sign-Off</strong>
+                    <p>Customers approve line items and sign on mobile—triggering immediate tech dispatch.</p>
+                  </div>
+                </div>
+                <div class="fc-item">
+                  <span class="fc-icon">03</span>
+                  <div>
+                    <strong>Instant Stripe / Apple Pay Settlement</strong>
+                    <p>Replaces 30-day paper invoicing with same-day cashflow directly into your bank.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card sync-callout">
+              <div class="card-head">
+                <h3>Live State Sync</h3>
+                <span class="status-live"><span class="pulse-dot"></span> Bidirectional</span>
+              </div>
+              <p class="muted-sm">Try clicking <strong>"Approve &amp; Pay"</strong> inside the phone screen on the left—watch the Dispatcher Queue and Collected Revenue update instantaneously.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: QUOTES & MARGINS -->
+      <section class="tab-view" id="tab-quotes">
+        <div class="page-head">
+          <div>
+            <h1>Interactive Quote &amp; Margin Builder</h1>
+            <p class="page-sub">Build transparent fixed-price quotes with real-time gross margin guardrails before sending to clients.</p>
+          </div>
+        </div>
+
+        <div class="quotes-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3>Build &amp; Dispatch New Quote</h3>
+              <span class="margin-pill" id="liveMarginBadge">Gross Margin: 64.2%</span>
+            </div>
+            <form id="quoteBuilderForm" class="quote-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="qbCustomer">Client / Business</label>
+                  <input type="text" id="qbCustomer" required placeholder="e.g., Harborview Medical" value="Harborview Medical" />
+                </div>
+                <div class="form-group">
+                  <label for="qbAddress">Site Address</label>
+                  <input type="text" id="qbAddress" required placeholder="e.g., 210 Waterfront Dr" value="210 Waterfront Dr" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="qbService">Scope Title</label>
+                <input type="text" id="qbService" required value="Rooftop Chiller Diagnostic &amp; Sensor Swap" />
+              </div>
+
+              <div class="line-items-box">
+                <div class="li-row">
+                  <label>Field Labor (hrs @ $145/hr)</label>
+                  <input type="number" id="qbLaborHrs" min="1" max="24" value="4" />
+                </div>
+                <div class="li-row">
+                  <label>Parts &amp; Hardware ($)</label>
+                  <input type="number" id="qbPartsCost" min="0" step="25" value="340" />
+                </div>
+                <div class="li-row">
+                  <label>Emergency / Same-Day SLA ($)</label>
+                  <input type="number" id="qbSlaFee" min="0" step="25" value="150" />
+                </div>
+              </div>
+
+              <div class="quote-summary-bar">
+                <div>
+                  <span class="muted-xs">Total Customer Quote</span>
+                  <div class="quote-total-val" id="qbTotalDisplay">$1,070</div>
+                </div>
+                <button type="submit" class="btn btn-primary">Generate Magic Link &amp; Add to Queue</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>7-Day Revenue &amp; Close Velocity</h3>
+              <span class="muted-xs">Live + Historical Mix</span>
+            </div>
+            <div class="chart-wrap" id="revenueChart"></div>
+            <div class="roi-grid-mini">
+              <div class="roi-mini-box">
+                <span>Avg. Quote Approval</span>
+                <strong>4m 18s</strong>
+              </div>
+              <div class="roi-mini-box">
+                <span>Admin Hours Saved</span>
+                <strong>12.5 hrs/wk</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: AI INTAKE & SMS -->
+      <section class="tab-view" id="tab-intake">
+        <div class="page-head">
+          <div>
+            <h1>AI Dispatch Copilot &amp; Automated SMS</h1>
+            <p class="page-sub">Turn messy voicemails or texts into structured, priced dispatch jobs in 1 click.</p>
+          </div>
+        </div>
+
+        <div class="quotes-grid">
+          <div class="card">
+            <h3>Smart Text-to-Job Parser</h3>
+            <p class="muted-sm">Select a sample inbound message or type your own to watch TradeFlow parse customer, urgency, and pricing automatically.</p>
+            <div class="sample-chips">
+              <button type="button" class="ghost-chip sample-msg" data-msg="Hey, this is Westside Bakery on 44 Elm St. Our walk-in freezer compressor is making a loud clicking noise and temp is rising—need someone today!">Walk-in Freezer Emergency</button>
+              <button type="button" class="ghost-chip sample-msg" data-msg="Hi Apex, Dr. Patel at Oakwood Dental (902 Pine Rd) needs 3 smart thermostats calibrated before Monday.">Dental Clinic Thermostats</button>
+            </div>
+            <textarea id="aiIntakeText" rows="4" placeholder="Paste customer SMS, email, or voicemail transcript..."></textarea>
+            <div class="intake-actions">
+              <button type="button" class="btn btn-primary" id="parseIntakeBtn">Parse &amp; Create Live Job →</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Automated Customer Comms Log</h3>
+              <span class="status-live"><span class="pulse-dot"></span> Twilio Sync</span>
+            </div>
+            <div class="sms-feed" id="smsFeed"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Slide-Over Job Inspector Drawer -->
+  <div class="drawer-backdrop" id="jobDrawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="job-id" id="drawerJobId">TF-1042</span>
+          <h3 id="drawerTitle">Job Details</h3>
+        </div>
+        <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="Close">×</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- New Job Modal -->
+  <div class="modal-backdrop" id="jobModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Dispatch New Job &amp; Magic Link</h3>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close">×</button>
+      </div>
+      <form id="newJobForm">
+        <div class="form-group">
+          <label for="jobCustomer">Customer / Facility Name</label>
+          <input type="text" id="jobCustomer" required placeholder="e.g., Horizon Logistics" />
+        </div>
+        <div class="form-group">
+          <label for="jobService">Service Scope</label>
+          <input type="text" id="jobService" required placeholder="e.g., Commercial HVAC Tune-Up &amp; Filter" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="jobAddress">Service Address</label>
+            <input type="text" id="jobAddress" required placeholder="742 Oakridge Ave" />
+          </div>
+          <div class="form-group">
+            <label for="jobAmount">Quote Amount ($)</label>
+            <input type="number" id="jobAmount" required min="50" step="25" value="850" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="jobTech">Assign Technician</label>
+            <select id="jobTech"></select>
+          </div>
+          <div class="form-group">
+            <label for="jobPriority">Priority SLA</label>
+            <select id="jobPriority">
+              <option value="standard">Standard</option>
+              <option value="urgent">Urgent SLA</option>
+              <option value="vip">VIP Contract</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Dispatch &amp; Generate Tracker</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
